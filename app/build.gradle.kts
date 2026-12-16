@@ -15,8 +15,11 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
-    signingConfigs { getByName("debug") { storeFile = file("${rootProject.projectDir}/debug.keystore"); storePassword = "android"; keyAlias = "androiddebugkey"; keyPassword = "android" } }
-    buildTypes { debug { signingConfig = signingConfigs.getByName("debug") }; release { isMinifyEnabled = false } }
+    // Use Android Gradle Plugin's generated debug keystore in CI.
+    buildTypes {
+        debug { }
+        release { isMinifyEnabled = false }
+    }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
